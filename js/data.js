@@ -7,7 +7,7 @@ experience:[
 {role:"FAST-NUCES PROCOM",when:"Event",desc:"Attended to learn about industry trends and what real-world projects expect."}],
 projects:[
 {title:"Sukkur IBA University Cafe App",desc:"A full-stack cafe application backed by PostgreSQL, built as a Progressive Web App for desktop and mobile. In development.",tags:["Full-stack","PostgreSQL","PWA"],link:""},
-{title:"SkinSense",desc:"An Android app built with Flutter. The installable APK is on my GitHub.",tags:["Flutter","Android"],link:"https://github.com/Farahkhatoon"},
+{title:"SkinSense",desc:"A Flutter app that gives an educational first look at a skin lesion. Take or pick a photo and an on-device TensorFlow Lite model (MobileNetV2, trained by our team on the HAM10000 dataset) shows which of 7 lesion categories it most resembles. Photos never leave the phone. For education only, not a medical diagnosis. Built with a teammate.",tags:["Flutter","TensorFlow Lite","MobileNetV2","Android"],link:"https://github.com/Farahkhatoon/skin-lesion-app",images:["projects/skinsense-1-home.jpg","projects/skinsense-2-result.jpg","projects/skinsense-3-history.jpg","projects/skinsense-4-model.jpg"]},
 {title:"Hotel Booking Website",desc:"A responsive site where users browse rooms, view details and make reservations.",tags:["HTML","CSS3","JavaScript"],link:""},
 {title:"Skill Exchange Platform",desc:"A database-driven platform where users offer, search and manage skills.",tags:["DBMS","MySQL"],link:""},
 {title:"Game Portal",desc:"A beginner-friendly gaming portal in Java with Tic Tac Toe, Snake and score tracking.",tags:["Java"],link:""}],
@@ -32,7 +32,7 @@ skills:[
 {name:"Java",group:"Languages"},{name:"Python (basic)",group:"Languages"},{name:"C++",group:"Languages"},
 {name:"PostgreSQL",group:"Databases"},{name:"MySQL",group:"Databases"},
 {name:"Git and GitHub",group:"Tools"},{name:"ClickUp",group:"Tools"},
-{name:"Data structures and algorithms",group:"Computer science"},{name:"OOP",group:"Computer science"}],
+{name:"TensorFlow and Keras",group:"AI and ML"},{name:"TensorFlow Lite",group:"AI and ML"},{name:"Data structures and algorithms",group:"Computer science"},{name:"OOP",group:"Computer science"}],
 extra:[
 {title:"Girls Sports Festival 2026: Badminton Doubles Runner-up",desc:"Runner-up in badminton doubles at the Girls Sports Festival 2026, held for Pakistan Independence Day (12–14 August 2026). Organized by Women Sports Academy Sukkur with the Sports & Youth Affairs Department, Government of Sindh.",date:"12–14 Aug 2026",images:["sports/gsf-ceremony.jpg","sports/gsf-trophy.jpg","sports/gsf-certificate.jpg"]},
 {title:"Sport Gala 2026: Badminton Singles and Doubles Winner",desc:"Winner in both badminton singles and badminton doubles at Sport Gala 2026.",date:"2026",images:["sports/sport-gala-winner.jpg"]},

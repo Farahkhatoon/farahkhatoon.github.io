@@ -4,7 +4,7 @@
 <title>Farah Khatoon | Web & Mobile Developer, AI Student</title>
 <meta name="description" content="Portfolio of Farah Khatoon, Computer Science (AI) student at Sukkur IBA University.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <header class="top"><div class="wrap">
@@ -12,16 +12,26 @@
 <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certs">Certifications</a><a href="#extra">Sports</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
-<div class="crest" aria-hidden="true">FK</div>
-<h1>Farah Khatoon</h1>
-<p class="role"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+<section id="home" class="hero"><div class="wrap">
+<div class="hero-grid">
+<div><p class="hi">Hi, I’m</p><h1>Farah Khatoon</h1>
+<p class="role"><span class="prompt">&gt;</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
 <p class="sub">Computer Science student (Artificial Intelligence) at Sukkur IBA University, Pakistan.</p>
-<div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#certs">View certifications</a><a class="btn ghost" href="Farah_Khatoon_CV.pdf">Download CV</a></div>
+<div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#certs">View certifications</a><a class="btn ghost" href="Farah_Khatoon_CV.pdf">Download CV</a></div></div>
+<div class="photo"><img src="photo.jpg" alt="Portrait of Farah Khatoon" width="200" height="247"></div>
+</div>
+<ul class="stack" aria-label="Technologies I use"><li>React.js</li><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>PostgreSQL</li><li>MySQL</li><li>Java</li><li>Python</li><li>Git and GitHub</li></ul>
 </div></section>
-<section id="about"><div class="wrap"><h2>About me</h2>
+<section id="about"><div class="wrap"><h2>About me</h2><div class="two"><div>
 <p>I’m a third-year Computer Science student specializing in Artificial Intelligence. I build responsive websites with React.js, JavaScript, HTML and CSS, mobile apps with Flutter, and database-backed apps with PostgreSQL and MySQL.</p>
-<p>I completed a remote Web Development internship at Tech Life Fusion, studied Google’s data analytics courses on Coursera, and take freelance projects on Upwork and Fiverr.</p></div></section>
+<p>I completed a remote Web Development internship at Tech Life Fusion, studied Google’s data analytics courses on Coursera, and take freelance projects on Upwork and Fiverr.</p></div>
+<pre class="code" aria-label="Summary written as code"><code><span class="k">const</span> farah = {
+  role: <span class="s">"Web and Flutter developer"</span>,
+  studying: <span class="s">"BS Computer Science (AI)"</span>,
+  university: <span class="s">"Sukkur IBA University"</span>,
+  stack: [<span class="s">"React"</span>, <span class="s">"Flutter"</span>, <span class="s">"Node.js"</span>, <span class="s">"PostgreSQL"</span>],
+  focus: <span class="s">"AI and ML (in training)"</span>
+};</code></pre></div></div></section>
 <section id="experience" class="alt"><div class="wrap"><div class="head"><h2>Experience</h2><button class="plus" data-add="experience">+ Add experience</button></div><ul class="tl" id="experienceList"></ul></div></section>
 <section id="projects"><div class="wrap"><div class="head"><h2>Projects</h2><button class="plus" data-add="projects">+ Add project</button></div><div class="grid" id="projectsList"></div></div></section>
 <section id="certs" class="alt"><div class="wrap"><div class="head"><h2>Certifications</h2><button class="plus" data-add="certs">+ Add certificate</button></div>

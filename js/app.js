@@ -7,14 +7,14 @@ let owner=sessionStorage.getItem('fk_owner')==='1',filter='All',q='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alert('Browser storage is full. Click Save data.js to keep your work, then remove a few certificate images.')}};
 const S={
 experience:{t:'experience',f:[['role','Role and place'],['when','Dates'],['desc','What you did','area']]},
-projects:{t:'project',f:[['title','Project name'],['desc','Description','area'],['tags','Technologies (separate with commas)'],['link','Link (optional)']]},
+projects:{t:'project',f:[['title','Project name'],['image','Screenshot (optional)','file'],['desc','Description','area'],['tags','Technologies (separate with commas)'],['link','Link (optional)']]},
 certs:{t:'certificate',f:[['title','Certificate name'],['issuer','Issued by'],['date','Date'],['type','Category (for example Web or Data)'],['image','Certificate image','file'],['link','Verification link (optional)']]},
 skills:{t:'skill',f:[['name','Skill'],['group','Group (for example Frontend)']]},
 extra:{t:'sports achievement',f:[['title','Achievement'],['desc','Details','area'],['date','Date or year'],['image','Add a photo or certificate','file']]}};
 const ctl=(s,i)=>`<span><button class="ed" data-edit="${s}:${i}">Edit</button><button class="x" data-del="${s}:${i}">Remove</button></span>`;
 function render(){
 $('#experienceList').innerHTML=D.experience.map((e,i)=>`<li><span class="when">${esc(e.when)}</span><h3>${esc(e.role)}</h3><p>${esc(e.desc)}</p>${ctl('experience',i)}</li>`).join('');
-$('#projectsList').innerHTML=D.projects.map((p,i)=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${p.link?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener">Open project</a></p>`:''}<ul class="tags">${(p.tags||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${ctl('projects',i)}</article>`).join('');
+$('#projectsList').innerHTML=D.projects.map((p,i)=>`<article class="card">${(p.images||(p.image?[p.image]:[])).length?`<button class="shotbtn" data-img="projects:${i}" aria-label="View screenshots of ${esc(p.title)}"><img class="shot" src="${(p.images||[p.image])[0]}" alt="" loading="lazy"></button>`:''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${p.link?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener">Open project</a></p>`:''}<ul class="tags">${(p.tags||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${ctl('projects',i)}</article>`).join('');
 const types=['All',...new Set(D.certs.map(c=>c.type).filter(Boolean))];if(!types.includes(filter))filter='All';
 $('#chips').innerHTML=types.map(t=>`<button class="chip" data-f="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join('');
 const list=D.certs.map((c,i)=>({c,i})).filter(({c})=>(filter==='All'||c.type===filter)&&(c.title+' '+c.issuer).toLowerCase().includes(q));
