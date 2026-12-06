@@ -51,6 +51,8 @@ setOwner(owner);render();
 /* active nav link */
 const links=$$('#nav a'),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('main section[id]').forEach(s=>io.observe(s));
+/* photo docks into the header when you scroll past it */
+new IntersectionObserver(([e])=>$('.brand').classList.toggle('show',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.photo'));
 /* typed roles */
 const el=$('#typed'),roles=['Web developer','Flutter and mobile developer','AI and ML engineer in training'];
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=roles.join(' · ')}
