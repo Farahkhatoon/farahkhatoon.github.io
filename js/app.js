@@ -2,7 +2,7 @@
 const KEY='fk_portfolio_v1',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-D=D||JSON.parse(JSON.stringify(window.DEFAULT_DATA));D.extra=D.extra||[];
+D=D||JSON.parse(JSON.stringify(window.DEFAULT_DATA));D.extra=D.extra||[];D.achievements=D.achievements||JSON.parse(JSON.stringify(window.DEFAULT_DATA.achievements));
 let owner=sessionStorage.getItem('fk_owner')==='1',filter='All',q='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alert('Browser storage is full. Click Save data.js to keep your work, then remove a few certificate images.')}};
 const S={
@@ -10,9 +10,11 @@ experience:{t:'experience',f:[['role','Role and place'],['when','Dates'],['desc'
 projects:{t:'project',f:[['title','Project name'],['image','Screenshot (optional)','file'],['desc','Description','area'],['tags','Technologies (separate with commas)'],['link','Link (optional)']]},
 certs:{t:'certificate',f:[['title','Certificate name'],['issuer','Issued by'],['date','Date'],['type','Category (for example Web or Data)'],['image','Certificate image','file'],['link','Verification link (optional)']]},
 skills:{t:'skill',f:[['name','Skill'],['group','Group (for example Frontend)']]},
+achievements:{t:'achievement',f:[['value','Number or short value (for example 3.29)'],['label','What it is','area']]},
 extra:{t:'sports achievement',f:[['title','Achievement'],['desc','Details','area'],['date','Date or year'],['image','Add a photo or certificate','file']]}};
 const ctl=(s,i)=>`<span><button class="ed" data-edit="${s}:${i}">Edit</button><button class="x" data-del="${s}:${i}">Remove</button></span>`;
 function render(){
+$('#achievementsList').innerHTML=D.achievements.map((a,i)=>`<div class="stat"><div class="num">${esc(String(a.value).replace('{certs}',D.certs.length).replace('{projects}',D.projects.length))}</div><p>${esc(a.label)}</p>${ctl('achievements',i)}</div>`).join('');
 $('#experienceList').innerHTML=D.experience.map((e,i)=>`<li><span class="when">${esc(e.when)}</span><h3>${esc(e.role)}</h3><p>${esc(e.desc)}</p>${ctl('experience',i)}</li>`).join('');
 $('#projectsList').innerHTML=D.projects.map((p,i)=>`<article class="card">${(p.images||(p.image?[p.image]:[])).length?`<button class="shotbtn" data-img="projects:${i}" aria-label="View screenshots of ${esc(p.title)}"><img class="shot" src="${(p.images||[p.image])[0]}" alt="" loading="lazy"></button>`:''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${p.link?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener">Open project</a></p>`:''}<ul class="tags">${(p.tags||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${ctl('projects',i)}</article>`).join('');
 const types=['All',...new Set(D.certs.map(c=>c.type).filter(Boolean))];if(!types.includes(filter))filter='All';

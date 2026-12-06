@@ -33,6 +33,13 @@ skills:[
 {name:"PostgreSQL",group:"Databases"},{name:"MySQL",group:"Databases"},
 {name:"Git and GitHub",group:"Tools"},{name:"ClickUp",group:"Tools"},
 {name:"TensorFlow and Keras",group:"AI and ML"},{name:"TensorFlow Lite",group:"AI and ML"},{name:"Data structures and algorithms",group:"Computer science"},{name:"OOP",group:"Computer science"}],
+achievements:[
+{value:"3.29",label:"CGPA, BS Computer Science (AI), Sukkur IBA University, 2023–2027"},
+{value:"8 weeks",label:"Remote Web Development internship at Tech Life Fusion"},
+{value:"{certs}",label:"Certificates and credentials earned"},
+{value:"{projects}",label:"Projects built across web, mobile and databases"},
+{value:"2",label:"Google Data Analytics courses completed on Coursera"},
+{value:"3 months",label:"NFTP training completed (Technical Domain)"}],
 extra:[
 {title:"Girls Sports Festival 2026: Badminton Doubles Runner-up",desc:"Runner-up in badminton doubles at the Girls Sports Festival 2026, held for Pakistan Independence Day (12–14 August 2026). Organized by Women Sports Academy Sukkur with the Sports & Youth Affairs Department, Government of Sindh.",date:"12–14 Aug 2026",images:["sports/gsf-ceremony.jpg","sports/gsf-trophy.jpg","sports/gsf-certificate.jpg"]},
 {title:"Sport Gala 2026: Badminton Singles and Doubles Winner",desc:"Winner in both badminton singles and badminton doubles at Sport Gala 2026.",date:"2026",images:["sports/sport-gala-winner.jpg"]},
